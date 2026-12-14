@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="372" viewBox="0 0 1200 372" role="img" aria-labelledby="title desc">
+  <title id="title">LC 型与 π 型差模输入滤波器接线对比</title>
+  <desc id="desc">从左侧 24 V 电源到右侧 Buck，两种电路都在正线上串联电感，并在 Buck 输入端跨接电容。右图的 π 型在电感前多一组接到 0 V 的跨线电容。</desc>
+  <style>
+    text { font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill:#142f46; font-size:23px }
+    .heading { font-size:32px; font-weight:700 }
+    .label { font-weight:700 }
+    .wire { fill:none; stroke:#193a51; stroke-width:4; stroke-linejoin:round; stroke-linecap:round }
+    .blue { fill:#245fac }
+    .green { fill:#00796d }
+    .purple { fill:#754490 }
+    .note { fill:#405c71 }
+  </style>
+  <defs>
+    <g id="capacitor">
+      <path class="wire" d="M0 137 V194 M0 212 V269"/>
+      <path d="M-26 194 H26 M-26 212 H26" stroke-width="6"/>
+      <g fill="#193a51" stroke="none"><circle cy="137" r="7"/><circle cy="269" r="7"/></g>
+    </g>
+    <g id="lc">
+      <rect x="205" y="83" width="139" height="207" rx="12" fill="#f0f6ff"/>
+      <rect x="356" y="83" width="94" height="207" rx="12" fill="#eef9f6"/>
+      <path class="wire" d="M47 137 H218 M330 137 H472 M47 269 H472"/>
+      <g stroke="#193a51" stroke-width="4" fill="white"><circle cx="47" cy="137" r="7"/><circle cx="47" cy="269" r="7"/></g>
+      <path d="M218 137 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0" fill="none" stroke="#245fac" stroke-width="5"/>
+      <use href="#capacitor" x="403" stroke="#00796d"/>
+      <rect x="472" y="111" width="102" height="184" rx="9" fill="#f7f9fb" stroke="#193a51" stroke-width="3"/>
+      <text x="20" y="113" class="label">+24 V</text>
+      <text x="26" y="246" class="label">0 V</text>
+      <g text-anchor="middle">
+        <text x="274" y="196" class="label blue">L</text>
+        <text x="274" y="230" class="blue">串联电感</text>
+        <text x="403" y="115" class="label green">C 后</text>
+        <text x="523" y="145">VIN</text>
+        <text x="523" y="211" class="label">Buck</text>
+        <text x="523" y="277">GND</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="1200" height="372" rx="16" fill="white"/>
+  <path d="M600 26 V346" stroke="#d8e3eb" stroke-width="2"/>
+  <use href="#lc"/>
+  <g transform="translate(600 0)">
+    <rect x="99" y="83" width="94" height="207" rx="12" fill="#f8f3fb"/>
+    <use href="#lc"/>
+    <use href="#capacitor" x="146" stroke="#754490"/>
+    <text x="146" y="115" class="label purple" text-anchor="middle">C 前</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="300" y="53" class="heading">LC 型（L–C）</text>
+    <text x="900" y="53" class="heading">π 型（C–L–C）</text>
+    <text x="300" y="343" class="note">电容接在电感后，靠近 Buck 输入端</text>
+    <text x="900" y="343" class="note">保留后端电容，电感前<tspan class="label purple">多一组跨线电容</tspan></text>
+  </g>
+</svg>

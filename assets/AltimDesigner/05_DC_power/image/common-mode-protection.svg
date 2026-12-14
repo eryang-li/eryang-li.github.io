@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="704" viewBox="0 0 1200 704" role="img" aria-labelledby="title desc">
+  <title id="title">24 V 直流电源入口的共模保护</title>
+  <desc id="desc">两根电源线上用同向箭头示意外来共模电流。输入端 DR2、DR3 分别对 PE 钳位。正负线各经过共模电感 L1 的一个绕组，再分别经 CY1、CY2 接到 PE。R_PE 并联在 CY2 两端。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill:#142f46; }
+    .title { font-size:34px; font-weight:700 }
+    .label { font-size:23px; font-weight:700 }
+    .note { font-size:21px; fill:#486177 }
+    .body { font-size:22px; fill:#304e62 }
+    .head { font-size:25px; font-weight:700 }
+    .wire { fill:none; stroke:#193a51; stroke-width:4; stroke-linejoin:round; stroke-linecap:round }
+    .amber { fill:#ad4b16 }
+    .blue { fill:#245fac }
+    .green { fill:#00796d }
+    .purple { fill:#754490 }
+    .earth { fill:#865d06 }
+  </style>
+  <defs>
+    <g id="tvs" fill="#fff" stroke="#ad4b16" stroke-width="4" stroke-linejoin="round">
+      <path d="M-18 -29 H18 L0 0 Z M-18 29 H18 L0 0 Z"/>
+      <path d="M-28 -8 L-20 0 H20 L28 8" fill="none"/>
+    </g>
+    <path id="cap" d="M-28 -8 H28 M-28 8 H28" stroke="#00796d" stroke-width="6"/>
+    <path id="arrow" d="M0 -4 H37 V-13 L61 0 L37 13 V4 H0 Z" fill="#008979"/>
+    <path id="coil" d="M0 0 a20 20 0 0 1 40 0 a20 20 0 0 1 40 0 a20 20 0 0 1 40 0 a20 20 0 0 1 40 0" fill="none" stroke="#245fac" stroke-width="5"/>
+    <circle id="terminal" r="7" fill="white" stroke="#193a51" stroke-width="4"/>
+  </defs>
+  <rect width="1200" height="704" rx="16" fill="#fff"/>
+  <text x="39" y="54" class="title">24 V 直流电源入口的共模保护</text>
+  <use href="#arrow" x="836" y="44"/>
+  <text x="914" y="51" class="note">外来共模电流方向示例</text>
+  <path stroke="#d8e3eb" stroke-width="2" d="M36 83 H1164"/>
+  <rect x="133" y="107" width="200" height="373" rx="12" fill="#fff6ef"/>
+  <rect x="370" y="107" width="224" height="373" rx="12" fill="#f0f6ff"/>
+  <rect x="631" y="107" width="200" height="373" rx="12" fill="#eef9f6"/>
+  <rect x="868" y="107" width="184" height="373" rx="12" fill="#f8f3fb"/>
+  <!-- Feed and return. White underlays keep the two crossover bridges open. -->
+  <g class="wire">
+    <path d="M44 171 H402 M562 171 H1156 M44 298 H402 M562 298 H1156"/>
+    <path d="M177 171 V285 a13 13 0 0 1 0 26 V368 M675 171 V285 a13 13 0 0 1 0 26 V389" stroke="white" stroke-width="12"/>
+    <path d="M177 171 V285 a13 13 0 0 1 0 26 V368 M289 298 V368 M177 426 V504 M289 426 V504"/>
+    <path d="M675 171 V285 a13 13 0 0 1 0 26 V389 M787 298 V389 M675 405 V504 M787 405 V504"/>
+    <path d="M960 298 V363 M960 431 V504"/>
+  </g>
+  <g fill="#193a51">
+    <circle cx="177" cy="171" r="7"/><circle cx="289" cy="298" r="7"/>
+    <circle cx="675" cy="171" r="7"/><circle cx="787" cy="298" r="7"/><circle cx="960" cy="298" r="7"/>
+  </g>
+  <use href="#terminal" x="44" y="171"/><use href="#terminal" x="44" y="298"/>
+  <use href="#terminal" x="1156" y="171"/><use href="#terminal" x="1156" y="298"/>
+  <use href="#arrow" x="78" y="171"/><use href="#arrow" x="78" y="298"/>
+  <g class="label">
+    <text x="35" y="148">+24 V</text><text x="35" y="275">0 V</text>
+    <text x="1164" y="148" text-anchor="end">至后级</text><text x="1164" y="275" text-anchor="end">GND</text>
+  </g>
+  <!-- The dots mark corresponding winding ends on the same core. -->
+  <use href="#coil" x="402" y="171"/>
+  <use href="#coil" transform="translate(402 298) scale(1 -1)"/>
+  <path d="M398 225 H566 M398 243 H566" stroke="#245fac" stroke-width="6"/>
+  <g fill="#245fac"><circle cx="390" cy="150" r="6"/><circle cx="390" cy="319" r="6"/></g>
+  <use href="#tvs" x="177" y="397"/><use href="#tvs" x="289" y="397"/>
+  <use href="#cap" x="675" y="397"/><use href="#cap" x="787" y="397"/>
+  <rect x="947" y="363" width="26" height="68" fill="white" stroke="#754490" stroke-width="4"/>
+  <g class="label" text-anchor="middle">
+    <text x="177" y="144" class="amber">DR2</text>
+    <text x="289" y="144" class="amber">DR3</text>
+    <text x="482" y="379" class="blue">L1</text>
+    <text x="675" y="144" class="green">CY1</text>
+    <text x="787" y="144" class="green">CY2</text>
+    <text x="960" y="144" class="purple">R_PE</text>
+  </g>
+  <g class="note" text-anchor="middle">
+    <text x="253" y="240" class="note">双向 TVS</text>
+    <text x="482" y="415" class="note">两绕组共用磁芯</text>
+    <text x="751" y="240" class="note">各 1 nF</text>
+    <text x="960" y="240" class="note">1 MΩ</text>
+  </g>
+  <!-- Chassis return is separate from the filtered 0 V net. -->
+  <path d="M44 504 H1120 V518 M1094 518 H1146 M1103 528 H1137 M1112 538 H1128" fill="none" stroke="#a27209" stroke-width="4"/>
+  <circle cx="44" cy="504" r="7" stroke="#a27209" stroke-width="4" fill="white"/>
+  <g fill="#a27209">
+    <circle cx="177" cy="504" r="7"/><circle cx="289" cy="504" r="7"/><circle cx="675" cy="504" r="7"/>
+    <circle cx="787" cy="504" r="7"/><circle cx="960" cy="504" r="7"/>
+  </g>
+  <text x="36" y="483" class="label earth">PE</text>
+  <text x="482" y="539" text-anchor="middle" class="note earth">机壳与保护地</text>
+  <path d="M36 558 H1164 M304 580 V678 M600 580 V678 M896 580 V678" stroke="#d9e4eb" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="157" y="602" class="head amber">DR2、DR3 · 钳位</text>
+    <text x="157" y="641" class="body">分流浪涌电流，限制</text>
+    <text x="157" y="673" class="body">两根电源线对机壳的电压</text>
+    <text x="452" y="602" class="head blue">L1 · 抑制共模电流</text>
+    <text x="452" y="641" class="body">同向电流产生的磁通叠加</text>
+    <text x="452" y="673" class="body">提高高频共模阻抗</text>
+    <text x="748" y="602" class="head green">CY1、CY2 · 旁路</text>
+    <text x="748" y="641" class="body">为高频共模电流提供</text>
+    <text x="748" y="673" class="body">经机壳返回的路径</text>
+    <text x="1043" y="602" class="head purple">R_PE · 泄放电荷</text>
+    <text x="1043" y="641" class="body">缓慢释放 GND 与机壳</text>
+    <text x="1043" y="673" class="body">之间积累的静电荷</text>
+  </g>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="704" viewBox="0 0 1200 704" role="img" aria-labelledby="title desc">
+  <title id="title">24 V 直流电源入口的差模保护</title>
+  <desc id="desc">差模电流沿正负电源线反向流动。双向 TVS DR1 与 CX 分别跨接两线。电子保险丝 U1 后，E1 和 C_A 并联，L_DM 串在正线上，C2 和 C3 在 Buck 输入端并联，构成 π 型滤波器。所有电容都接到 0 V 回线。</desc>
+  <style>
+    text { font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill:#142f46 }
+    .title { font-size:34px; font-weight:700 }
+    .label { font-size:23px; font-weight:700 }
+    .note { font-size:21px; fill:#486177 }
+    .body { font-size:22px; fill:#304e62 }
+    .head { font-size:25px; font-weight:700 }
+    .wire { fill:none; stroke:#193a51; stroke-width:4; stroke-linejoin:round; stroke-linecap:round }
+    .amber { fill:#ad4b16 }
+    .blue { fill:#245fac }
+    .green { fill:#00796d }
+    .purple { fill:#754490 }
+  </style>
+  <defs>
+    <path id="arrow" d="M0 -4 H37 V-13 L61 0 L37 13 V4 H0 Z" fill="#008979"/>
+    <circle id="terminal" r="7" fill="white" stroke="#193a51" stroke-width="4"/>
+    <g id="branch">
+      <path d="M0 220 V317 M0 333 V430" class="wire"/>
+      <path d="M-26 317 H26 M-26 333 H26" stroke-width="6"/>
+      <circle cy="220" r="7" stroke="none" fill="#193a51"/>
+      <circle cy="430" r="7" stroke="none" fill="#193a51"/>
+    </g>
+  </defs>
+  <rect width="1200" height="704" rx="16" fill="white"/>
+  <text x="39" y="54" class="title">24 V 直流电源入口的差模保护</text>
+  <use href="#arrow" x="836" y="44"/>
+  <text x="914" y="51" class="note">差模电流瞬时方向示例</text>
+  <path stroke="#d8e3eb" stroke-width="2" d="M36 83 H1164"/>
+  <rect x="127" y="142" width="120" height="361" rx="12" fill="#fff6ef"/>
+  <rect x="259" y="142" width="119" height="361" rx="12" fill="#eef9f6"/>
+  <rect x="525" y="142" width="183" height="361" rx="12" fill="#f8f3fb"/>
+  <rect x="720" y="142" width="135" height="361" rx="12" fill="#f0f6ff"/>
+  <rect x="867" y="142" width="181" height="361" rx="12" fill="#eef9f6"/>
+  <path d="M526 130 V115 H678 M897 115 H1047 V130" fill="none" stroke="#72899a" stroke-width="2"/>
+  <text x="787" y="123" class="note" text-anchor="middle">π 型滤波（C–L–C）</text>
+  <!-- The two rails share no connection to chassis in this differential-mode view. -->
+  <path class="wire" d="M44 220 H397 M507 220 H731.5 M843.5 220 H1070 M44 430 H1070"/>
+  <use href="#terminal" x="44" y="220"/><use href="#terminal" x="44" y="430"/>
+  <use href="#arrow" x="69" y="220"/>
+  <use href="#arrow" transform="translate(130 430) scale(-1 1)"/>
+  <g class="label">
+    <text x="35" y="190">+24 V</text><text x="35" y="471">0 V</text>
+  </g>
+  <!-- Bidirectional line-to-line TVS and input bypass. -->
+  <path class="wire" d="M187 220 V296 M187 354 V430"/>
+  <circle cx="187" cy="220" r="7" fill="#193a51"/><circle cx="187" cy="430" r="7" fill="#193a51"/>
+  <g transform="translate(187 325)" fill="white" stroke="#ad4b16" stroke-width="4" stroke-linejoin="round">
+    <path d="M-18 -29 H18 L0 0 Z M-18 29 H18 L0 0 Z"/>
+    <path d="M-28 -8 L-20 0 H20 L28 8" fill="none"/>
+  </g>
+  <use href="#branch" x="319" stroke="#00796d"/>
+  <rect x="397" y="189" width="110" height="62" rx="6" stroke="#193a51" stroke-width="3" fill="#f7f9fb"/>
+  <text x="452" y="228" class="label" text-anchor="middle">U1</text>
+  <text x="452" y="290" class="note" text-anchor="middle">电子保险丝</text>
+  <!-- Parallel input bank, series inductor and local Buck bypass bank. -->
+  <use href="#branch" x="570" stroke="#754490"/>
+  <path d="M541 292 H557 M549 284 V300" stroke="#754490" stroke-width="3"/>
+  <use href="#branch" x="663" stroke="#754490"/>
+  <path d="M731.5 220 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0" fill="none" stroke="#245fac" stroke-width="5"/>
+  <use href="#branch" x="911" stroke="#00796d"/>
+  <use href="#branch" x="1004" stroke="#00796d"/>
+  <rect x="1070" y="191" width="104" height="268" rx="8" stroke="#193a51" stroke-width="3" fill="#f7f9fb"/>
+  <g text-anchor="middle">
+    <text x="1122" y="229" class="note">VIN</text>
+    <text x="1122" y="318" class="label">Buck</text>
+    <text x="1122" y="351" class="note">降压</text>
+    <text x="1122" y="437" class="note">GND</text>
+    <g class="label">
+      <text x="187" y="180" class="amber">DR1</text>
+      <text x="319" y="180" class="green">CX</text>
+      <text x="570" y="180" class="purple">E1</text>
+      <text x="663" y="180" class="purple">C_A</text>
+      <text x="787" y="180" class="blue">L_DM</text>
+      <text x="911" y="180" class="green">C2</text>
+      <text x="1004" y="180" class="green">C3</text>
+    </g>
+    <g class="note">
+      <text x="187" y="475" class="note">双向 TVS</text>
+      <text x="319" y="475" class="note">100 nF</text>
+      <text x="570" y="475" class="note">220 µF</text>
+      <text x="663" y="475" class="note">4.7 µF</text>
+      <text x="787" y="262" class="note">6.8 µH</text>
+      <text x="911" y="475" class="note">10 µF</text>
+      <text x="1004" y="475" class="note">100 nF</text>
+    </g>
+    <text x="600" y="540" class="note">差模电流在两根电源线上方向相反，跨线电容为高频电流提供就近回路。</text>
+  </g>
+  <path d="M36 558 H1164 M304 580 V678 M600 580 V678 M896 580 V678" stroke="#d9e4eb" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="157" y="602" class="head amber">DR1 · 线间钳位</text>
+    <text x="157" y="641" class="body">分流差模浪涌电流</text>
+    <text x="157" y="673" class="body">限制正负线之间的过压</text>
+    <text x="452" y="602" class="head purple">E1、C_A · 储能与滤波</text>
+    <text x="452" y="641" class="body">E1 缓冲短时电压跌落</text>
+    <text x="452" y="673" class="body">C_A 旁路高频干扰</text>
+    <text x="748" y="602" class="head blue">L_DM · 串联滤波</text>
+    <text x="748" y="641" class="body">阻碍电流快速变化</text>
+    <text x="748" y="673" class="body">减小传回电源线的纹波</text>
+    <text x="1043" y="602" class="head green">CX、C2、C3 · 旁路</text>
+    <text x="1043" y="641" class="body">CX 旁路入口高频噪声</text>
+    <text x="1043" y="673" class="body">C2、C3 紧靠 Buck 输入</text>
+  </g>
+</svg>

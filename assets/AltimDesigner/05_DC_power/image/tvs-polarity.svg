@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="488" viewBox="0 0 1200 488" role="img" aria-labelledby="title desc">
+  <title id="title">单向与双向 TVS 的接法及伏安特性</title>
+  <desc id="desc">单向 TVS 的阴极 K 接正电源，阳极 A 接 0 V。正脉冲使它反向击穿，负脉冲使它正向导通。双向 TVS 没有安装方向，正负两侧的击穿特性近似对称。曲线仅作定性比较。</desc>
+  <style>
+    text { font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; font-size:22px; fill:#142f46 }
+    .heading { font-size:30px; font-weight:700 }
+    .bold { font-weight:700 }
+    .note { font-size:21px; fill:#486177 }
+    .pos { fill:#ad4b16 }
+    .neg { fill:#245fac }
+    .wire { stroke:#193a51; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; fill:none }
+    .curve { fill:none; stroke-width:5; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <defs>
+    <g id="frame">
+      <rect x="24" y="86" width="155" height="265" rx="14" fill="#f1f6fa"/>
+      <path class="wire" d="M55 153 H148 M101 153 V187 M101 249 V294 M55 294 H148"/>
+      <circle cx="101" cy="153" r="7" fill="#193a51"/><circle cx="101" cy="294" r="7" fill="#193a51"/>
+      <text x="101" y="128" text-anchor="middle" class="bold">+24 V</text>
+      <text x="101" y="331" text-anchor="middle" class="bold">0 V</text>
+      <path d="M205 220 H568 M388 350 V92" fill="none" stroke="#8095a5" stroke-width="2.5"/>
+      <path d="M578 220 L563 213 V227 Z M388 82 L381 97 H395 Z" fill="#617e93"/>
+      <text x="403" y="104" class="bold">I</text>
+      <text x="557" y="251" class="bold">V</text>
+      <text x="397" y="246" class="note">0</text>
+      <path d="M388 220 H499" class="curve" stroke="#008979"/>
+      <path d="M499 220 Q512 220 515 194 L528 104" class="curve" stroke="#c55721"/>
+      <text x="460" y="167" text-anchor="middle" class="pos bold">击穿</text>
+      <text x="501" y="251" text-anchor="middle" class="pos">+V<tspan font-size="16" dy="5">BR</tspan></text>
+    </g>
+  </defs>
+  <rect width="1200" height="488" rx="16" fill="white"/>
+  <path d="M600 24 V406 M35 425 H1165" stroke="#d8e3eb" stroke-width="2"/>
+  <g>
+    <text x="300" y="51" text-anchor="middle" class="heading">单向 TVS · SMBJ30A</text>
+    <use href="#frame"/>
+    <path class="wire" d="M101 187 V195 M68 185 L78 195 H124 L134 205 M101 195 L76 239 H126 Z M101 239 V249"/>
+    <text x="144" y="194" class="bold">K</text>
+    <text x="144" y="252" class="bold">A</text>
+    <path d="M388 220 H351" class="curve" stroke="#008979"/>
+    <path d="M351 220 Q339 220 336 246 L323 336" class="curve" stroke="#245fac"/>
+    <text x="342" y="197" text-anchor="middle" class="neg">−V<tspan font-size="16" dy="5">F</tspan></text>
+    <text x="267" y="296" text-anchor="middle" class="neg bold">正向导通</text>
+    <text x="300" y="395" text-anchor="middle" class="bold">阴极 K 接正极，阳极 A 接 0 V</text>
+  </g>
+  <g transform="translate(600 0)">
+    <text x="300" y="51" text-anchor="middle" class="heading">双向 TVS · SMBJ30CA</text>
+    <use href="#frame"/>
+    <path class="wire" d="M81 187 H121 L101 218 Z M81 249 H121 L101 218 Z M70 209 L79 218 H123 L132 227"/>
+    <path d="M388 220 H277" class="curve" stroke="#008979"/>
+    <path d="M277 220 Q264 220 261 246 L248 336" class="curve" stroke="#245fac"/>
+    <text x="275" y="197" text-anchor="middle" class="neg">−V<tspan font-size="16" dy="5">BR</tspan></text>
+    <text x="318" y="296" text-anchor="middle" class="neg bold">击穿</text>
+    <text x="300" y="395" text-anchor="middle" class="bold">两端可互换，正负方向的击穿特性近似对称</text>
+  </g>
+  <text x="600" y="465" text-anchor="middle" class="note">V 为电源线相对 0 V 的电压，I 以流向 0 V 为正。曲线仅示意导通方向，未按比例绘制。</text>
+</svg>

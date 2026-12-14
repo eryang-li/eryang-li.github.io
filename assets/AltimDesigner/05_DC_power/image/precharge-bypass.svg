@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="476" viewBox="0 0 1200 476" role="img" aria-labelledby="title desc">
+  <title id="title">电阻预充电与主开关旁路</title>
+  <desc id="desc">左图预充电开关 S1 闭合，主开关 S2 断开，电流经预充电阻给 E1 充电，Buck 禁用。右图 S2 闭合，S1 断开，Buck 正常工作。绿色仅标出正极供电路径。</desc>
+  <style>
+    text { font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill:#142f46; font-size:22px }
+    .title { font-weight:700; font-size:30px }
+    .tag { font-weight:700; font-size:23px }
+    .on { fill:#00796d }
+    .off { fill:#597084 }
+    .wire { stroke:#193a51; stroke-width:4; stroke-linejoin:round; stroke-linecap:round; fill:none }
+    .active { stroke:#008979; stroke-width:6; stroke-linejoin:round; stroke-linecap:round; fill:none }
+    .term { fill:white; stroke:#193a51; stroke-width:4 }
+  </style>
+  <defs>
+    <g id="base">
+      <path class="wire" d="M42 190 H109 V128 H158 M224 128 H263 M333 128 H378 V190 H491 M109 190 V251 H158 M224 251 H378 V190 M42 349 H491 M421 190 V260 M421 278 V349"/>
+      <rect x="263" y="115" width="70" height="26" fill="white" stroke="#193a51" stroke-width="4"/>
+      <path d="M394 260 H448 M394 278 H448 M395 236 H411 M403 228 V244" fill="none" stroke="#754490" stroke-width="4"/>
+      <g fill="#193a51"><circle cx="421" cy="349" r="7"/><circle cx="421" cy="190" r="7"/></g>
+      <rect x="491" y="157" width="88" height="224" rx="9" fill="#f5f8fb" stroke="#193a51" stroke-width="3"/>
+      <text x="20" y="166" class="tag">+24 V</text><text x="25" y="326" class="tag">0 V</text>
+      <g text-anchor="middle">
+        <text x="191" y="93" class="tag">S1</text><text x="191" y="215" class="tag">S2</text>
+        <text x="298" y="93" class="tag">47 Ω</text>
+        <text x="421" y="310" class="tag" style="fill:#754490" dx="-48">E1</text>
+        <text x="535" y="198" class="off">VIN</text><text x="535" y="263" class="tag">Buck</text>
+        <text x="535" y="357" class="off">GND</text>
+      </g>
+    </g>
+    <g id="contacts">
+      <g class="term"><circle cx="42" cy="190" r="7"/><circle cx="42" cy="349" r="7"/>
+        <circle cx="158" cy="128" r="6"/><circle cx="224" cy="128" r="6"/>
+        <circle cx="158" cy="251" r="6"/><circle cx="224" cy="251" r="6"/>
+      </g>
+      <g fill="#008979"><circle cx="109" cy="190" r="7"/><circle cx="378" cy="190" r="7"/><circle cx="421" cy="190" r="7"/></g>
+    </g>
+  </defs>
+  <rect width="1200" height="476" rx="16" fill="white"/>
+  <path d="M600 26 V449 M32 401 H1168" stroke="#d8e3eb" stroke-width="2"/>
+  <g>
+    <text class="title" x="300" y="46" text-anchor="middle">① 预充电 · 限制冲击电流</text>
+    <use href="#base"/>
+    <path class="active" d="M42 190 H109 V128 H263 M333 128 H378 V190 H421 V257"/>
+    <rect x="263" y="115" width="70" height="26" fill="#e4f6f1" stroke="#008979" stroke-width="5"/>
+    <path class="wire" d="M158 251 L220 222"/>
+    <path fill="#008979" d="M116 117 L138 128 L116 139 Z"/>
+    <text x="535" y="298" class="tag off" text-anchor="middle">禁用</text>
+    <use href="#contacts"/>
+    <text x="300" y="445" text-anchor="middle" class="on">S1 闭合，电流经 47 Ω 电阻给 E1 充电</text>
+  </g>
+  <g transform="translate(600 0)">
+    <text class="title" x="300" y="46" text-anchor="middle">② 正常供电 · 旁路电阻</text>
+    <use href="#base"/>
+    <path class="active" d="M42 190 H109 V251 H378 V190 H488"/>
+    <path class="wire" d="M158 128 L220 99"/>
+    <path fill="#008979" d="M290 240 L312 251 L290 262 Z"/>
+    <text x="535" y="298" class="tag on" text-anchor="middle">运行</text>
+    <use href="#contacts"/>
+    <text x="300" y="445" text-anchor="middle" class="on">先闭合 S2，再断开 S1，最后使能 Buck</text>
+  </g>
+</svg>
